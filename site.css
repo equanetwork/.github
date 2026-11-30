@@ -62,8 +62,12 @@ body {
   display: none;
 }
 
-/* Keep Prop coin canvas above the overlaid footer so floating tokens stay visible. */
+/* Coins above the globe; copy and footer stay above so tokens never cover type. */
 .page--home main > .coins {
+  z-index: 3;
+}
+
+.page--home .hero-section .hero {
   z-index: 5;
 }
 
@@ -83,13 +87,13 @@ body {
   aspect-ratio: 1;
 }
 
-/* Footer sits on the hero like bottom chrome, under the coin layer. */
+/* Footer sits on the hero like bottom chrome, above coins so links stay readable. */
 .page--home .site-foot {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 4;
+  z-index: 5;
   width: auto;
   margin: 0;
   margin-inline: var(--pad-x);
@@ -121,6 +125,33 @@ body {
   .page--home .hero-section .hero {
     justify-content: flex-start;
     padding-top: calc(var(--sp-7) + var(--sp-6));
+  }
+
+  .page--home .hero__title {
+    --fs-hero: clamp(var(--fs-h3), 14vw, var(--fs-h2));
+  }
+
+  .page--home .hero__foot {
+    max-width: min(var(--w-text), 72%);
+  }
+
+  /* Keep phone tokens in the lower globe, clear of the lead. */
+  .page--home .hero-token--usdc {
+    left: 78%;
+    top: 62%;
+    width: calc(var(--sz-coin-sm) * 0.92);
+  }
+
+  .page--home .hero-token--usdt {
+    left: 52%;
+    top: 76%;
+    width: calc(var(--sz-coin-sm) * 0.78);
+  }
+
+  .page--home .hero-token--msol {
+    left: 90%;
+    top: 54%;
+    width: calc(var(--sz-coin-sm) * 0.38);
   }
 
   .page--home .site-foot {
