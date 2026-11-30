@@ -1,9 +1,0 @@
-These font files are Latin WOFF2 subsets of Archivo and JetBrains Mono,
-downloaded from the official Google Fonts CSS API. Both families are licensed
-under the SIL Open Font License, Version 1.1.
-
-Archivo: https://github.com/googlefonts/archivo
-JetBrains Mono: https://github.com/JetBrains/JetBrainsMono
-
-Full SIL Open Font License text:
-https://scripts.sil.org/OFL

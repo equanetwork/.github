@@ -1,0 +1,165 @@
+html:has(.equa-landing) {
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
+  color-scheme: dark;
+  --color-ink: var(--cream);
+  --color-muted: var(--swap-muted);
+  --color-surface: var(--ink-0);
+  --color-surface-alt: var(--ink-1);
+  --color-line: var(--swap-rule);
+}
+
+html body:has(.equa-landing) {
+  background: var(--ink-0);
+  color: var(--cream);
+  font: var(--fs-body)/var(--lh-body) var(--font-sans);
+}
+
+.equa-landing .swap-copy__try {
+  display: inline-block;
+  color: var(--cream);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--coin-lo);
+  text-underline-offset: 0.2em;
+  pointer-events: auto;
+}
+.equa-landing .swap-copy__try:hover {
+  text-decoration-color: var(--cream);
+}
+.equa-landing .swap-copy__try-arrow {
+  display: inline-block;
+}
+
+@media (max-width: 860px) {
+  .equa-landing .swap-copy__try-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 360px) and (max-height: 740px) {
+  .equa-landing .swap-scene .swap-copy {
+    top: var(--sp-1);
+  }
+}
+
+.equa-landing .landing-swap-host {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  border-radius: inherit;
+  background: transparent;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.equa-landing .landing-swap-feedback-host {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* One style change swaps both layers; a late React commit cannot leave a blank frame. */
+html[data-swap-interactive="true"] .equa-landing .landing-swap-host,
+html[data-swap-interactive="true"] .equa-landing .landing-swap-feedback-host {
+  visibility: visible;
+  pointer-events: auto;
+}
+html[data-swap-interactive="true"]
+  .equa-landing:has(.swap-widget--landing)
+  .swap-illustration,
+html[data-swap-interactive="true"]
+  .equa-landing:has(.swap-widget--landing)
+  .route-card,
+html[data-swap-interactive="true"]
+  .equa-landing:has(.swap-widget--landing)
+  .interface-note {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html[data-swap-interactive="true"]
+  .equa-landing:has(.swap-widget--landing)
+  .interface-note {
+  display: none;
+}
+
+.equa-landing .swap-scene.reveal-section {
+  /* Growing feedback extends the section without recentering its artwork. */
+  min-height: calc(100vh + var(--landing-footer-overflow, 0px));
+  min-height: calc(100svh + var(--landing-footer-overflow, 0px));
+  padding-bottom: calc(var(--sp-7) + var(--landing-footer-overflow, 0px));
+}
+
+.equa-landing .landing-swap-footer {
+  position: absolute;
+  display: grid;
+  z-index: 4;
+  left: calc(73.5% - var(--swap-panel-w) / 2);
+  top: calc(49% + var(--swap-panel-h) / 2 + var(--sp-3));
+  width: var(--swap-panel-w);
+  row-gap: var(--sp-3);
+  pointer-events: auto;
+}
+
+.equa-landing .landing-swap-footer > * {
+  grid-area: 1 / 1;
+}
+
+.equa-landing .landing-swap-footer .interface-note {
+  position: static;
+  margin: 0;
+  font: var(--fs-eyebrow)/var(--lh-body) var(--font-sans);
+  color: var(--swap-muted);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .equa-landing .swap-scene.reveal-section {
+    padding-bottom: calc(var(--sp-6) + var(--landing-footer-overflow, 0px));
+  }
+  .equa-landing .governance-section > .site-foot {
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+  }
+}
+
+.equa-landing .landing-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  font-size: var(--fs-eyebrow);
+  color: var(--cream-2);
+}
+.equa-landing .landing-legal button {
+  cursor: pointer;
+}
+.equa-landing .landing-legal button:hover {
+  color: var(--cream);
+}
+
+.equa-landing .landing-skip {
+  position: fixed;
+  top: var(--sp-4);
+  left: var(--sp-4);
+  z-index: 60;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--cream);
+  color: var(--ink-0);
+  transform: translateY(calc(-100% - var(--sp-5)));
+}
+.equa-landing .landing-skip:focus {
+  transform: none;
+}
+
+html:has(.equa-landing) .popup-panel {
+  color: var(--cream);
+  background: var(--ink-0);
+  border-color: var(--coin-lo);
+  border-radius: var(--sp-3);
+  font-family: var(--font-sans);
+}
+html:has(.equa-landing) .popup-panel :focus-visible {
+  outline: calc(var(--rule) * 2) solid var(--cream);
+  outline-offset: var(--sp-1);
+}

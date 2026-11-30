@@ -1,0 +1,18 @@
+/* Review controls for this local typography experiment. */
+html[data-type-loading="true"] :is(main, .nav) { visibility: hidden; }
+.font-study-summary { display: flex; flex-direction: column; gap: var(--sp-2); color: var(--cream-2); font: var(--fs-eyebrow)/var(--lh-body) var(--font-mono); }
+.font-study-summary strong { color: var(--cream); font: inherit; }
+.preview-tools { flex-wrap: wrap; justify-content: center; }
+.font-control { display: flex; align-items: center; gap: var(--sp-3); min-width: 0; }
+.font-control select { min-width: 0; max-width: calc(var(--sp-9) + var(--sp-7)); min-height: var(--sp-6); padding: var(--sp-2) var(--sp-3); color: var(--cream); background: var(--ink-0); border: var(--rule) solid var(--cream-3); font: inherit; cursor: pointer; }
+.font-control select:focus-visible { outline: var(--rule) solid var(--cream); outline-offset: var(--sp-1); }
+.font-study-status:empty { display: none; }
+.font-study-status { flex-basis: 100%; order: 10; text-align: center; white-space: normal !important; }
+@media (max-width: 860px) {
+  .preview-tools { width: calc(100% - var(--sp-4) * 2); padding: var(--sp-2); column-gap: var(--sp-3); row-gap: var(--sp-1); }
+  .preview-tools > [data-preview-version] { flex-basis: 100%; text-align: center; }
+  .font-control { flex-basis: 100%; justify-content: center; }
+  .font-control select { flex: 1; max-width: none; }
+  .font-study-summary { max-width: calc(var(--sp-9) + var(--sp-5)); font-size: var(--swap-detail); }
+  .governance-studies { gap: var(--sp-3); }
+}

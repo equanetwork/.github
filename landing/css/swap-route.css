@@ -1,0 +1,212 @@
+/* The approved route study within the shared pinned stage. */
+#stage > .coins { position: absolute; width: 100%; height: 100%; z-index: 3; }
+#stage > .hero { z-index: 4; }
+#stage .issuers__copy { position: relative; z-index: 4; }
+.swap-scene {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding-top: var(--sp-7); padding-bottom: var(--sp-5);
+  pointer-events: none;
+}
+.has-js .swap-scene { visibility: hidden; }
+.swap-scene .swap-layout {
+  position: relative;
+  width: calc(100% - 2 * var(--pad-x)); max-width: var(--w-page);
+  height: var(--swap-stage-h);
+}
+.swap-scene .swap-copy {
+  position: absolute; left: 0; top: 23%; width: 42%; z-index: 4;
+}
+.swap-scene .swap-copy h2 {
+  font-size: var(--fs-scene); font-weight: 620; font-stretch: 106%;
+  letter-spacing: -.035em; line-height: 1.06;
+  margin: var(--sp-5) 0;
+}
+.swap-scene .swap-copy__body {
+  font-size: var(--fs-body); line-height: var(--lh-body);
+  color: var(--swap-muted); max-width: var(--w-text);
+}
+.swap-scene .swap-panel {
+  position: absolute; z-index: 1;
+  width: var(--swap-panel-w); height: var(--swap-panel-h);
+  left: calc(73.5% - var(--swap-panel-w) / 2);
+  top: calc(49% - var(--swap-panel-h) / 2);
+  border: var(--rule) solid var(--coin-hi); border-radius: var(--sp-3);
+  background: var(--ink-0); transform-origin: center; will-change: transform;
+}
+.swap-scene .swap-panel::before {
+  content: ''; position: absolute;
+  inset: var(--sp-1) calc(-1 * var(--sp-1)) calc(-1 * var(--sp-1)) var(--sp-1);
+  border: var(--rule) solid var(--coin-lo); border-radius: var(--sp-3);
+  z-index: -1; pointer-events: none;
+}
+.swap-scene .panel-heading {
+  height: var(--swap-head-h); margin: 0 var(--sp-5);
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: var(--rule) solid var(--swap-rule);
+}
+.swap-scene .panel-heading strong { font-size: var(--fs-lead); font-weight: 500; }
+.swap-scene .panel-heading span { font: var(--swap-detail)/1 var(--font-mono); color: var(--swap-muted); }
+.swap-scene .swap-row {
+  position: absolute; left: var(--sp-4); right: var(--sp-4); height: var(--swap-row-h);
+  border: var(--rule) solid var(--coin-lo); border-radius: var(--sp-2); background: var(--ink-0);
+}
+.swap-scene .sell-row { top: var(--swap-sell-y); }
+.swap-scene .buy-row { top: var(--swap-buy-y); }
+.swap-scene .row-label {
+  position: absolute; left: var(--sp-4); top: var(--sp-3);
+  font-size: var(--fs-eyebrow); font-weight: 400; line-height: var(--lh-body); color: var(--swap-muted);
+}
+.swap-scene .amount {
+  position: absolute; left: var(--sp-4); top: var(--sp-6);
+  width: calc(100% - var(--swap-token) - var(--swap-token-inset) - 2 * var(--sp-4));
+  height: 1em; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: var(--cream); caret-color: var(--cream);
+  font: 450 var(--fs-h4)/1 var(--font-sans); letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+.swap-scene .token-target {
+  position: absolute; right: var(--swap-token-inset); top: 50%; transform: translateY(-50%);
+  width: var(--swap-token); height: var(--swap-token);
+}
+.swap-scene .swap-token-trigger__chevron {
+  position: absolute; right: var(--swap-chevron-edge); top: 50%; transform: translateY(-50%);
+  width: var(--swap-chevron-size); height: var(--swap-chevron-size);
+  color: var(--cream); pointer-events: none;
+}
+.swap-scene .swap-flip-glyph {
+  display: block; width: var(--fs-eyebrow); height: var(--fs-eyebrow);
+  color: var(--cream); pointer-events: none;
+}
+.swap-scene .direction {
+  position: absolute;
+  top: calc(var(--swap-sell-y) + var(--swap-row-h) + var(--sp-4) / 2 - var(--sp-5) / 2);
+  left: calc(50% - var(--sp-5) / 2);
+  width: var(--sp-5); height: var(--sp-5);
+  display: grid; place-items: center; font-size: var(--fs-eyebrow); line-height: 1;
+  border: var(--rule) solid var(--coin-lo); border-radius: 50%; background: var(--ink-0); z-index: 1;
+}
+.swap-scene .route-slot {
+  position: absolute; left: var(--sp-4); right: var(--sp-4);
+  top: var(--swap-route-y); height: var(--swap-route-h);
+  border: var(--rule) solid var(--swap-rule); border-radius: var(--sp-2);
+}
+.swap-scene .swap-action {
+  position: absolute; left: var(--sp-4); right: var(--sp-4);
+  top: var(--swap-action-y); height: var(--sp-6);
+  display: flex; align-items: center; justify-content: center;
+  border: var(--rule) solid var(--coin-lo); border-radius: var(--sp-2);
+  background: var(--ink-0); color: var(--cream); font: 400 var(--fs-eyebrow)/1.4 var(--font-sans);
+}
+.swap-scene .interface-note {
+  position: absolute; top: calc(100% + var(--sp-3)); width: 100%;
+  text-align: center; color: var(--cream-3); font: var(--swap-detail)/1 var(--font-mono);
+}
+.swap-scene .route-card {
+  position: absolute; z-index: 5;
+  left: calc(73.5% - var(--swap-panel-w) / 2 + var(--sp-4));
+  top: calc(49% - var(--swap-panel-h) / 2 + var(--swap-route-y));
+  width: calc(var(--swap-panel-w) - 2 * var(--sp-4)); height: var(--swap-route-h);
+  border: var(--rule) solid var(--coin-hi); border-radius: var(--sp-2);
+  background: var(--ink-0); transform-origin: center; will-change: transform;
+}
+.swap-scene .route-card::after {
+  content: ''; position: absolute;
+  inset: var(--sp-1) calc(-1 * var(--sp-1)) calc(-1 * var(--sp-1)) var(--sp-1);
+  border-right: var(--rule) solid var(--coin-lo); border-bottom: var(--rule) solid var(--coin-lo);
+  border-radius: var(--sp-2); pointer-events: none;
+}
+.swap-scene .route-kicker {
+  position: absolute; left: var(--sp-4); top: var(--sp-2);
+  font: var(--swap-micro)/1 var(--font-mono); letter-spacing: .15em; color: var(--swap-muted);
+}
+.swap-scene .route-provider {
+  position: absolute; left: var(--sp-4); top: var(--sp-5);
+  display: flex; gap: var(--sp-3); align-items: center; white-space: nowrap; line-height: 1;
+}
+.swap-scene .route-provider > span { color: var(--swap-muted); font-size: var(--fs-eyebrow); }
+.swap-scene .route-provider strong { font-size: var(--fs-lead); letter-spacing: .08em; font-weight: 600; }
+.swap-scene .route-provider .route-mark {
+  display: inline-block; flex: none; width: var(--fs-lead); height: calc(var(--fs-lead) / var(--phi) / var(--phi));
+  background: var(--blue);
+}
+.has-js .swap-scene .route-provider .route-mark { opacity: 0; }
+.swap-scene .route-pair {
+  position: absolute; right: var(--sp-4); top: calc(var(--sp-5) + var(--sp-2));
+  font: var(--swap-detail)/1 var(--font-mono); color: var(--swap-muted); white-space: nowrap;
+}
+.swap-scene .route-pair > span { margin: 0 var(--sp-2); color: var(--coin-hi); }
+.swap-scene .equals {
+  position: absolute; z-index: 6; width: var(--sp-6); height: var(--sp-5);
+  transform: translate(-50%, -50%); pointer-events: none; will-change: transform;
+}
+.swap-scene .equals i {
+  position: absolute; left: 50%; top: 50%;
+  width: 100%; height: var(--sp-2); display: block; background: var(--blue);
+  transform: translate(-50%, -50%); will-change: transform, width, height;
+}
+html:not(.has-js) .swap-scene { position: relative; min-height: 100svh; }
+html:not(.has-js) .swap-scene .equals { display: none; }
+
+/* The contact invitation now follows the story in ordinary page flow. */
+.closing-footer {
+  margin-inline: var(--pad-x); padding-block: var(--sp-9);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6);
+}
+.closing-footer__intro { display: flex; flex-direction: column; gap: var(--sp-5); }
+
+@media (max-width: 860px) {
+  .swap-scene { padding-top: var(--sp-7); padding-bottom: var(--sp-4); }
+  .swap-scene .swap-layout { height: var(--swap-stage-h-phone); }
+  .swap-scene .swap-copy { left: 0; top: var(--sp-4); width: 100%; }
+  .swap-scene .swap-copy h2 { margin: var(--sp-3) 0; font-size: var(--fs-h4h); line-height: 1.02; }
+  .swap-scene .swap-copy h2 br { display: none; }
+  .swap-scene .swap-copy .eyebrow { font-size: var(--swap-detail); gap: var(--sp-3); letter-spacing: .15em; }
+  .swap-scene .swap-copy__body { font-size: var(--fs-eyebrow); line-height: 1.45; max-width: var(--w-text); }
+  .swap-scene .swap-panel {
+    width: min(var(--swap-panel-w), calc(100% - var(--sp-4)));
+    left: 50%; top: calc(100% - var(--swap-panel-h) - var(--sp-5)); transform: translateX(-50%);
+  }
+  .swap-scene .swap-row { left: var(--sp-3); right: var(--sp-3); }
+  .swap-scene .row-label, .swap-scene .amount { left: var(--sp-3); }
+  .swap-scene .amount {
+    width: calc(100% - var(--swap-token-phone) - var(--swap-token-inset) - 2 * var(--sp-3));
+    font-size: var(--fs-lead);
+  }
+  .swap-scene .token-target { width: var(--swap-token-phone); height: var(--swap-token-phone); }
+  .swap-scene .route-slot { left: var(--sp-3); right: var(--sp-3); }
+  .swap-scene .route-card {
+    width: calc(min(var(--swap-panel-w), 100% - var(--sp-4)) - 2 * var(--sp-3));
+    left: 50%; top: calc(100% - var(--swap-panel-h) - var(--sp-5) + var(--swap-route-y)); transform: translateX(-50%);
+  }
+  .swap-scene .route-pair { font-size: var(--swap-micro); right: var(--sp-3); }
+  .swap-scene .route-provider { left: var(--sp-3); gap: var(--sp-2); }
+  .swap-scene .route-kicker { left: var(--sp-3); }
+  .swap-scene .route-provider strong { font-size: var(--fs-body); }
+  .swap-scene .route-provider .route-mark { width: var(--sp-4); height: var(--sp-2); }
+  .swap-scene .equals { width: var(--sp-5); height: var(--fs-lead); }
+  .swap-scene .equals i { height: var(--sp-1); }
+  .closing-footer { flex-direction: column; align-items: flex-start; padding-block: var(--sp-8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swap-scene .swap-panel, .swap-scene .route-card, .swap-scene .equals, .swap-scene .equals i { will-change: auto; }
+}
+
+/* Keep the whole final composition below the nav on short phone viewports. */
+@media (max-width: 860px) and (max-height: 740px) {
+  .swap-scene {
+    --swap-stage-h-phone: var(--swap-stage-h);
+    --swap-panel-h: calc(var(--sp-9) * 2);
+    --swap-head-h: var(--sp-6);
+    --swap-row-h: calc(var(--sp-6) + var(--sp-5));
+    --swap-sell-y: calc(var(--swap-head-h) + var(--sp-3) + var(--sp-1));
+    --swap-buy-y: calc(var(--swap-sell-y) + var(--swap-row-h) + var(--sp-4));
+    --swap-route-y: calc(var(--swap-buy-y) + var(--swap-row-h) + var(--sp-4));
+    --swap-action-y: calc(var(--swap-route-y) + var(--swap-route-h) + var(--sp-3));
+    --swap-token-phone: var(--sp-6);
+  }
+  .swap-scene .swap-copy h2 { font-size: var(--fs-h4); }
+  .swap-scene .row-label { top: var(--sp-1); line-height: 1; }
+  .swap-scene .amount { top: var(--sp-5); }
+}

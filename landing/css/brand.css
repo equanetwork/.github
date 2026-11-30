@@ -1,0 +1,10 @@
+/* Original founder-render vector lockup, with its authored proportions. */
+.logo__art { display: block; width: calc(var(--sp-8) + var(--sp-6)); height: auto; flex-shrink: 0; }
+.site-foot__brand .logo__art { width: var(--sp-8); }
+.logo { flex-shrink: 0; }
+@media (max-width: 860px) {
+  .nav .logo__art { width: var(--sp-8); }
+}
+
+/* The final-section deep link includes the footer in the landing viewport. */
+.governance-section { scroll-margin-top: 0; }

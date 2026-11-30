@@ -1,0 +1,44 @@
+/* One globe crosses the hero/issuer boundary without moving either layout. */
+.globe-span { position: relative; overflow: clip; }
+.hero-section {
+  --hero-globe-size: min(105vw, 160svh, calc(var(--w-page) * var(--phi)));
+  overflow: visible;
+}
+.hero-art { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.globe-span .issuer-section { position: relative; z-index: 2; }
+.hero-globe {
+  position: absolute;
+  width: var(--hero-globe-size); aspect-ratio: 1;
+  right: calc(var(--hero-globe-size) * -.47);
+  bottom: calc(var(--hero-globe-size) * -.46);
+}
+.hero-globe__canvas, .hero-globe__fallback {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.hero-globe [hidden] { display: none; }
+.hero-token { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hero-token--usdc { left: 69%; top: 42%; width: calc(var(--sz-coin) * 1.15); }
+.hero-token--usdt { left: 58%; top: 74%; width: calc(var(--sz-coin) * .92); }
+.hero-token--msol { left: 62%; top: 20%; width: calc(var(--sz-coin) * .40); }
+.hero-token--spyon { left: 82%; top: 22%; width: calc(var(--sz-coin) * .50); }
+.hero-section .hero__foot { max-width: min(var(--w-text), 44%); }
+.hero-section .scrollcue { left: var(--pad-x); right: auto; }
+
+@media (max-width: 860px) {
+  .hero-section {
+    --hero-globe-size: min(calc(100vw * var(--phi) * 1.272), 100svh);
+    min-height: max(100svh, calc(var(--sp-9) * 4 + var(--sp-7)));
+  }
+  .hero-section .hero {
+    justify-content: flex-start;
+    padding-top: calc(var(--sp-7) + var(--sp-6));
+    min-height: inherit;
+  }
+  .hero-section .hero__foot { max-width: 100%; margin-top: var(--sp-5); }
+  .hero-section .hero__lead { max-width: var(--w-text); }
+  .hero-globe { right: calc(var(--hero-globe-size) * -.5); bottom: calc(var(--hero-globe-size) * -.5); }
+  .hero-token--usdc { left: 38%; top: 68%; width: calc(var(--sz-coin-sm) * 1.05); }
+  .hero-token--usdt { left: 22%; top: 82%; width: calc(var(--sz-coin-sm) * .95); }
+  .hero-token--msol { left: 78%; top: 55%; width: calc(var(--sz-coin-sm) * .46); }
+  .hero-token--spyon { display: none; }
+}
