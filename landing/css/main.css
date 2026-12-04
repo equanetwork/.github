@@ -153,6 +153,9 @@ main { position: relative; z-index: 3; }
   font-weight: 700;
   font-stretch: 112%;
   letter-spacing: -0.03em;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
 }
 .hero .hero__ctas { justify-content: flex-start; }
 .hero__out { position: relative; display: inline-block; }
@@ -167,6 +170,9 @@ main { position: relative; z-index: 3; }
   line-height: var(--lh-body);
   color: var(--cream-2);
   max-width: var(--w-text);
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
 }
 .hero__ctas { display: flex; gap: var(--sp-3); flex-wrap: wrap; justify-content: center; }
 
